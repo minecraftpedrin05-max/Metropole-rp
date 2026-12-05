@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrópole RP: baixe o jogo para Android</title>
+<meta name="description" content="Mundo aberto, roleplay e multiplayer. Baixe o APK do Metrópole RP e viva a sua história na sua cidade.">
+<meta name="theme-color" content="#060912">
+<meta property="og:title" content="Metrópole RP">
+<meta property="og:description" content="Sua história, sua cidade. Baixe o APK para Android.">
+<meta property="og:image" content="/logo.jpg">
+<link rel="icon" href="/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#060912;
+    --deep:#0b1222;
+    --chrome:#eef2f8;
+    --muted:#9aa8c2;
+    --blue:#2b7bff;
+    --blue-hi:#5b9bff;
+    --dusk:#ff8a3d;
+    --line:rgba(160,185,235,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--night);
+    color:var(--chrome);
+    font-family:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:17px;line-height:1.55;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sky{
+    position:fixed;inset:0;z-index:-1;
+    background:
+      linear-gradient(180deg,rgba(6,9,18,.55) 0%,rgba(6,9,18,.92) 60%,var(--night) 100%),
+      url('/logo.jpg') center top/cover no-repeat;
+    filter:blur(26px) saturate(1.2);
+    transform:scale(1.15);
+  }
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  .wrap{width:min(100% - 32px,760px);margin-inline:auto}
+
+  /* hero */
+  .hero{padding:28px 0 0}
+  .poster{
+    display:block;width:100%;aspect-ratio:1/1;object-fit:cover;
+    border-radius:20px;
+    border:1px solid var(--line);
+    box-shadow:0 0 0 1px rgba(0,0,0,.4),0 30px 80px -20px rgba(43,123,255,.45),0 0 120px -30px rgba(255,138,61,.35);
+    animation:rise .9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+
+  /* download */
+  .get{margin-top:-34px;position:relative;text-align:center;padding:0 12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:14px;
+    width:min(100%,460px);
+    padding:20px 28px;
+    border-radius:16px;
+    background:linear-gradient(180deg,var(--blue-hi),var(--blue) 55%,#1a5fe0);
+    color:#fff;text-decoration:none;
+    font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+    font-style:italic;font-weight:800;font-size:2rem;letter-spacing:.01em;line-height:1;
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 14px 40px -8px rgba(43,123,255,.75),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible,.link:focus-visible{outline:3px solid var(--dusk);outline-offset:4px}
+  .btn svg{width:30px;height:30px;flex:none}
+  .btn[aria-disabled="true"]{
+    background:#1a2236;border-color:var(--line);box-shadow:none;color:var(--muted);
+    pointer-events:none;
+  }
+  .facts{
+    margin-top:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;
+    color:var(--muted);font-size:.95rem;
+  }
+  .facts b{color:var(--chrome);font-weight:600}
+
+  /* pilares */
+  .pillars{
+    margin-top:64px;
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-block:1px solid var(--line);
+  }
+  .pillars div{padding:26px 18px}
+  .pillars div + div{border-left:1px solid var(--line)}
+  .pillars h3{
+    font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+    font-style:italic;font-weight:800;font-size:1.7rem;line-height:1.1;
+    color:var(--blue-hi);margin-bottom:6px;
+  }
+  .pillars p{color:var(--muted);font-size:.95rem}
+
+  /* seções */
+  section{margin-top:64px}
+  h2{
+    font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+    font-style:italic;font-weight:800;font-size:2.3rem;line-height:1.05;
+    margin-bottom:22px;
+  }
+  ol.steps{list-style:none;counter-reset:s;display:grid;gap:0;border-left:2px solid var(--blue)}
+  ol.steps li{
+    counter-increment:s;position:relative;
+    padding:4px 0 26px 28px;
+  }
+  ol.steps li:last-child{padding-bottom:4px}
+  ol.steps li::before{
+    content:counter(s);
+    position:absolute;left:-15px;top:0;
+    width:28px;height:28px;border-radius:50%;
+    background:var(--night);border:2px solid var(--blue);
+    display:grid;place-items:center;
+    font-weight:600;font-size:.9rem;color:var(--chrome);
+  }
+  ol.steps strong{display:block;font-weight:600;font-size:1.08rem}
+  ol.steps span{color:var(--muted);font-size:.97rem}
+
+  .notes{
+    white-space:pre-wrap;color:var(--muted);
+    background:rgba(11,18,34,.7);
+    border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  }
+  .notes-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .notes-head small{color:var(--muted)}
+
+  .community{
+    margin-top:64px;padding:28px 24px;border-radius:18px;
+    background:linear-gradient(135deg,rgba(43,123,255,.2),rgba(255,138,61,.14));
+    border:1px solid var(--line);
+    display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  }
+  .community p{font-size:1.1rem;max-width:30ch}
+  .link{
+    display:inline-block;padding:13px 22px;border-radius:12px;
+    background:var(--chrome);color:#0a1020;font-weight:600;text-decoration:none;
+  }
+  .link:hover{background:#fff}
+
+  footer{margin-top:72px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+  [hidden]{display:none!important}
+
+  @media (max-width:560px){
+    body{font-size:16px}
+    .btn{font-size:1.75rem;padding:18px 20px}
+    .pillars{grid-template-columns:1fr}
+    .pillars div + div{border-left:0;border-top:1px solid var(--line)}
+    h2{font-size:2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .poster{animation:none}
+    .btn{transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <h1 class="vh">Metrópole RP</h1>
+    <img class="poster" src="/logo.jpg" width="1200" height="1200" alt="Metrópole RP: mundo aberto, roleplay e multiplayer. Sua história, sua cidade.">
+  </header>
+
+  <div class="get">
+    <a id="dl" class="btn" href="/download" aria-disabled="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      <span id="dlText">Carregando...</span>
+    </a>
+    <div class="facts" id="facts" hidden>
+      <span>Versão <b id="fVersion"></b></span>
+      <span>Tamanho <b id="fSize"></b></span>
+      <span>Atualizado em <b id="fDate"></b></span>
+      <span id="fDownWrap" hidden><b id="fDown"></b> downloads</span>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <div><h3>Mundo aberto</h3><p>Uma cidade inteira para explorar, do morro ao centro.</p></div>
+    <div><h3>Roleplay</h3><p>Crie seu personagem e escolha o rumo da sua vida.</p></div>
+    <div><h3>Multiplayer</h3><p>Divida as ruas com outros jogadores, em tempo real.</p></div>
+  </div>
+
+  <section id="instalar">
+    <h2>Como instalar</h2>
+    <ol class="steps">
+      <li><strong>Baixe o APK</strong><span>Toque em Baixar APK e espere o arquivo terminar de baixar.</span></li>
+      <li><strong>Permita a instalação</strong><span>Se o Android avisar sobre fontes desconhecidas, toque em Configurações e permita instalar apps do seu navegador.</span></li>
+      <li><strong>Instale e entre na cidade</strong><span>Abra o arquivo baixado, toque em Instalar e depois em Abrir.</span></li>
+    </ol>
+  </section>
+
+  <section id="novidades" hidden>
+    <div class="notes-head"><h2>Novidades</h2><small id="nVersion"></small></div>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <div class="community" id="community" hidden>
+    <p>Entre na comunidade e encontre outros jogadores.</p>
+    <a class="link" id="discord" href="#" target="_blank" rel="noopener">Entrar no Discord</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Metrópole RP · Sua história, sua cidade</div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  function fmtSize(b){
+    if(b >= 1073741824) return (b/1073741824).toFixed(2).replace('.',',') + ' GB';
+    return (b/1048576).toFixed(1).replace('.',',') + ' MB';
+  }
+  fetch('/api/info',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    var btn = $('dl');
+    if(!d.available){
+      $('dlText').textContent = 'APK em breve';
+      btn.setAttribute('aria-disabled','true');
+      btn.removeAttribute('href');
+    } else {
+      $('dlText').textContent = 'Baixar APK';
+      btn.removeAttribute('aria-disabled');
+      $('facts').hidden = false;
+      $('fVersion').textContent = d.version || '—';
+      $('fSize').textContent = fmtSize(d.size);
+      $('fDate').textContent = d.updatedAt ? new Date(d.updatedAt).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+      if(d.downloads > 0){
+        $('fDownWrap').hidden = false;
+        $('fDown').textContent = d.downloads.toLocaleString('pt-BR');
+      }
+      if(d.changelog){
+        $('novidades').hidden = false;
+        $('notes').textContent = d.changelog;
+        $('nVersion').textContent = d.version ? 'Versão ' + d.version : '';
+      }
+    }
+    if(d.discord){
+      $('community').hidden = false;
+      $('discord').href = d.discord;
+    }
+  }).catch(function(){
+    $('dlText').textContent = 'Baixar APK';
+    $('dl').removeAttribute('aria-disabled');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel ADM · Metrópole RP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+  :root{--night:#060912;--panel:#0d1527;--chrome:#eef2f8;--muted:#9aa8c2;--blue:#2b7bff;--blue-hi:#5b9bff;--dusk:#ff8a3d;--ok:#3ddc97;--bad:#ff5c6c;--line:rgba(160,185,235,.18)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--night);color:var(--chrome);font-family:'Barlow',system-ui,sans-serif;font-size:16px;line-height:1.5;min-height:100vh;padding:24px 16px 60px}
+  .wrap{width:min(100%,640px);margin-inline:auto}
+  h1,h2{font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;font-style:italic;font-weight:800;line-height:1.05}
+  h1{font-size:2.4rem;margin-bottom:4px}
+  h2{font-size:1.5rem;margin-bottom:14px}
+  .sub{color:var(--muted);margin-bottom:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+  label{display:block;font-weight:600;margin:14px 0 6px;font-size:.95rem}
+  label:first-of-type{margin-top:0}
+  input[type=text],input[type=password],input[type=url],textarea{
+    width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);
+    background:#080e1c;color:var(--chrome);font:inherit;
+  }
+  textarea{min-height:92px;resize:vertical}
+  input:focus-visible,textarea:focus-visible,button:focus-visible,.file:focus-within{outline:3px solid var(--dusk);outline-offset:2px}
+  .file{
+    display:block;border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;
+    color:var(--muted);cursor:pointer;word-break:break-all;
+  }
+  .file input{position:absolute;opacity:0;width:1px;height:1px}
+  .file.has{border-color:var(--blue);color:var(--chrome)}
+  button{
+    font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:12px;padding:14px 20px;
+    background:linear-gradient(180deg,var(--blue-hi),var(--blue));color:#fff;width:100%;margin-top:16px;
+  }
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--chrome)}
+  button.danger{background:transparent;border:1px solid rgba(255,92,108,.5);color:var(--bad)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat small{display:block;color:var(--muted);font-size:.82rem}
+  .stat b{font-size:1.15rem}
+  .bar{height:12px;border-radius:99px;background:#080e1c;border:1px solid var(--line);overflow:hidden;margin-top:16px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue-hi));transition:width .2s}
+  .msg{margin-top:12px;font-size:.95rem;min-height:1.4em}
+  .msg.ok{color:var(--ok)} .msg.err{color:var(--bad)}
+  .pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.85rem;font-weight:600}
+  .pill.on{background:rgba(61,220,151,.15);color:var(--ok)}
+  .pill.off{background:rgba(255,92,108,.15);color:var(--bad)}
+  [hidden]{display:none!important}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .top button{width:auto;margin:0;padding:9px 16px}
+  a{color:var(--blue-hi)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- login -->
+  <div id="loginView" hidden>
+    <h1>Painel ADM</h1>
+    <p class="sub">Metrópole RP</p>
+    <div class="card">
+      <label for="pw">Senha</label>
+      <input id="pw" type="password" autocomplete="current-password">
+      <button id="loginBtn">Entrar</button>
+      <div class="msg err" id="loginMsg" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- painel -->
+  <div id="panelView" hidden>
+    <div class="top">
+      <div><h1>Painel ADM</h1><p class="sub">Metrópole RP · <a href="/" target="_blank">ver o site</a></p></div>
+      <button class="ghost" id="logoutBtn">Sair</button>
+    </div>
+
+    <div class="card">
+      <h2>APK atual <span class="pill" id="pill"></span></h2>
+      <div class="row">
+        <div class="stat"><small>Versão</small><b id="sVersion">—</b></div>
+        <div class="stat"><small>Tamanho</small><b id="sSize">—</b></div>
+        <div class="stat"><small>Atualizado</small><b id="sDate">—</b></div>
+        <div class="stat"><small>Downloads</small><b id="sDown">0</b></div>
+      </div>
+      <button class="danger" id="delBtn" hidden>Apagar APK</button>
+    </div>
+
+    <div class="card">
+      <h2>Enviar novo APK</h2>
+      <label class="file" id="fileBox" for="file"><span id="fileName">Toque para escolher o arquivo .apk</span>
+        <input id="file" type="file" accept=".apk,application/vnd.android.package-archive"></label>
+      <label for="ver">Versão</label>
+      <input id="ver" type="text" placeholder="Ex.: 1.0.3" maxlength="40">
+      <label for="log">Novidades desta versão</label>
+      <textarea id="log" placeholder="O que mudou? (opcional)" maxlength="2000"></textarea>
+      <button id="upBtn" disabled>Enviar APK</button>
+      <div class="bar" id="bar" hidden><i id="barFill"></i></div>
+      <div class="msg" id="upMsg" role="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Ajustes do site</h2>
+      <label for="disc">Link do Discord (opcional)</label>
+      <input id="disc" type="url" placeholder="https://discord.gg/...">
+      <button class="ghost" id="saveBtn">Salvar ajustes</button>
+      <div class="msg" id="saveMsg" role="status"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var CHUNK = 8 * 1024 * 1024;
+  var uploading = false;
+
+  function fmtSize(b){
+    if(!b) return '—';
+    if(b >= 1073741824) return (b/1073741824).toFixed(2).replace('.',',') + ' GB';
+    return (b/1048576).toFixed(1).replace('.',',') + ' MB';
+  }
+  function api(method, url, body){
+    return fetch(url,{
+      method:method,
+      headers: body ? {'Content-Type':'application/json'} : {},
+      body: body ? JSON.stringify(body) : undefined,
+      credentials:'same-origin'
+    }).then(function(r){
+      return r.json().catch(function(){return {}}).then(function(j){
+        if(r.status === 401 && url !== '/api/admin/login'){ show(false); }
+        if(!r.ok) throw new Error(j.error || ('Erro ' + r.status));
+        return j;
+      });
+    });
+  }
+  function show(logged){
+    $('loginView').hidden = logged;
+    $('panelView').hidden = !logged;
+    if(logged) refresh();
+  }
+  function refresh(){
+    return api('GET','/api/admin/status').then(function(d){
+      $('pill').textContent = d.available ? 'no ar' : 'sem APK';
+      $('pill').className = 'pill ' + (d.available ? 'on' : 'off');
+      $('sVersion').textContent = d.version || '—';
+      $('sSize').textContent = d.available ? fmtSize(d.size) : '—';
+      $('sDate').textContent = d.updatedAt ? new Date(d.updatedAt).toLocaleDateString('pt-BR') : '—';
+      $('sDown').textContent = (d.downloads || 0).toLocaleString('pt-BR');
+      $('delBtn').hidden = !d.available;
+      if(document.activeElement !== $('disc')) $('disc').value = d.discord || '';
+    }).catch(function(){});
+  }
+  function say(el, text, kind){ el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+  /* login */
+  function doLogin(){
+    say($('loginMsg'),'');
+    api('POST','/api/admin/login',{password:$('pw').value}).then(function(){
+      $('pw').value=''; show(true);
+    }).catch(function(e){ say($('loginMsg'), e.message, 'err'); });
+  }
+  $('loginBtn').onclick = doLogin;
+  $('pw').addEventListener('keydown',function(e){ if(e.key==='Enter') doLogin(); });
+  $('logoutBtn').onclick = function(){ api('POST','/api/admin/logout').finally(function(){ show(false); }); };
+
+  /* arquivo */
+  $('file').onchange = function(){
+    var f = this.files[0];
+    $('fileBox').classList.toggle('has', !!f);
+    $('fileName').textContent = f ? f.name + ' (' + fmtSize(f.size) + ')' : 'Toque para escolher o arquivo .apk';
+    $('upBtn').disabled = !f;
+  };
+
+  /* upload em pedaços */
+  function sendChunk(id, blob, offset, onProgress){
+    return new Promise(function(resolve, reject){
+      var xhr = new XMLHttpRequest();
+      xhr.open('PUT','/api/admin/upload/chunk?id=' + id + '&offset=' + offset);
+      xhr.withCredentials = true;
+      xhr.setRequestHeader('Content-Type','application/octet-stream');
+      xhr.upload.onprogress = function(e){ if(e.lengthComputable) onProgress(e.loaded); };
+      xhr.onload = function(){
+        if(xhr.status >= 200 && xhr.status < 300) resolve();
+        else if(xhr.status === 401) { show(false); reject(new Error('Sessão expirada. Entre de novo.')); }
+        else reject(new Error('Falha ' + xhr.status));
+      };
+      xhr.onerror = function(){ reject(new Error('Conexão caiu')); };
+      xhr.send(blob);
+    });
+  }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  async function sendWithRetry(id, blob, offset, onProgress){
+    var lastErr;
+    for(var i = 0; i < 6; i++){
+      try { return await sendChunk(id, blob, offset, onProgress); }
+      catch(e){ lastErr = e; if(/Sessão/.test(e.message)) throw e; onProgress(0); await sleep(1000 * (i + 1)); }
+    }
+    throw lastErr;
+  }
+
+  $('upBtn').onclick = async function(){
+    var f = $('file').files[0];
+    if(!f || uploading) return;
+    uploading = true;
+    $('upBtn').disabled = true;
+    $('bar').hidden = false;
+    $('barFill').style.width = '0%';
+    say($('upMsg'),'Preparando envio...');
+    var started = Date.now();
+    try {
+      var s = await api('POST','/api/admin/upload/start');
+      var sent = 0;
+      for(var offset = 0; offset < f.size; offset += CHUNK){
+        var blob = f.slice(offset, Math.min(offset + CHUNK, f.size));
+        await sendWithRetry(s.id, blob, offset, function(loaded){
+          var total = offset + loaded;
+          var pct = Math.min(100, total / f.size * 100);
+          $('barFill').style.width = pct.toFixed(1) + '%';
+          var secs = (Date.now() - started) / 1000;
+          var speed = secs > 0 ? total / secs : 0;
+          say($('upMsg'), 'Enviando ' + pct.toFixed(0) + '% (' + fmtSize(total) + ' de ' + fmtSize(f.size) + ', ' + (speed/1048576).toFixed(1).replace('.',',') + ' MB/s). Não feche esta tela.');
+        });
+        sent = offset + blob.size;
+      }
+      say($('upMsg'),'Finalizando...');
+      await api('POST','/api/admin/upload/finish',{id:s.id,size:f.size,version:$('ver').value,changelog:$('log').value});
+      $('barFill').style.width = '100%';
+      say($('upMsg'),'APK publicado! O botão de download do site já usa o novo arquivo.','ok');
+      $('file').value=''; $('fileBox').classList.remove('has');
+      $('fileName').textContent='Toque para escolher o arquivo .apk';
+      $('ver').value=''; $('log').value='';
+      refresh();
+    } catch(e){
+      say($('upMsg'),'Não foi possível enviar: ' + e.message + '. Escolha o arquivo e tente de novo.','err');
+      $('upBtn').disabled = !$('file').files[0];
+    } finally { uploading = false; }
+  };
+
+  /* ajustes e apagar */
+  $('saveBtn').onclick = function(){
+    say($('saveMsg'),'');
+    api('POST','/api/admin/meta',{discord:$('disc').value}).then(function(){
+      say($('saveMsg'),'Ajustes salvos.','ok'); refresh();
+    }).catch(function(e){ say($('saveMsg'), e.message,'err'); });
+  };
+  $('delBtn').onclick = function(){
+    if(!confirm('Apagar o APK do site? O botão de download vai ficar indisponível.')) return;
+    api('DELETE','/api/admin/apk').then(refresh).catch(function(e){ alert(e.message); });
+  };
+
+  /* início */
+  fetch('/api/admin/status',{credentials:'same-origin'}).then(function(r){
+    if(r.status === 503){ $('loginMsg').textContent='O servidor está sem a variável ADMIN_PASSWORD.'; }
+    show(r.ok);
+  }).catch(function(){ show(false); });
+})();
+</script>
+</body>
+</html>
